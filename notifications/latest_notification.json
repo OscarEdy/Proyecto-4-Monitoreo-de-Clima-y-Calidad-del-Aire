@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "dag_run": "2026-06-13T21:11:45.189358",
+    "city": "Lima",
+    "country": "PE",
+    "latitude": -12.0464,
+    "longitude": -77.0428
+  },
+  "notification": {
+    "title": "Lima — Mayormente despejado, 23°C",
+    "body": "🌡 22.6°C (sensación 23°C) · La sensación térmica es similar a la temperatura real.\n💨 Viento 18 km/h del S · Humedad 72%\n⚠️ Calidad del aire: sin datos disponibles en la zona."
+  },
+  "weather": {
+    "source": "open-meteo",
+    "city": "Lima",
+    "fetched_at": "2026-06-13T21:11:43.009967",
+    "temperature_c": 22.6,
+    "feels_like_c": 22.6,
+    "feels_note": "La sensación térmica es similar a la temperatura real.",
+    "humidity_pct": 72,
+    "wind_kmh": 17.6,
+    "wind_direction": "S",
+    "precipitation_mm": 0.0,
+    "cloudcover_pct": 34,
+    "pressure_hpa": 996.0,
+    "condition_code": 1,
+    "condition": "Mayormente despejado"
+  },
+  "air_quality": {
+    "source": "openaq",
+    "available": false,
+    "aqi": null,
+    "level": "Sin datos",
+    "advice": "No hay estaciones de monitoreo disponibles en la zona.",
+    "pollutants": {}
+  }
+}
