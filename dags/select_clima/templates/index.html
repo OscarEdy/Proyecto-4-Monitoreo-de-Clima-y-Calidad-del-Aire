@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector de Ubicación para Clima</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f4f6f9;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        #map {
+            width: 60%;
+            height: 550px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .sidebar {
+            width: 40%;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 14px;
+            flex-grow: 1;
+        }
+        h2 { margin-top: 0; color: #333; }
+        p { color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center; color: #2c3e50;">Selector de Puntos de Monitoreo</h1>
+    <p style="text-align: center;">Haz clic en cualquier parte del mapa para generar la configuración JSON de la ciudad.</p>
+
+    <div class="container">
+        <div id="map"></div>
+
+        <div class="sidebar">
+            <h2>Configuración Generada</h2>
+            <p>Resultado en formato JSON listo para tu proyecto:</p>
+            <pre id="json-result">// Haz clic en el mapa para ver los datos aquí...</pre>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Inicializar el mapa centrado en Sudamérica (puedes cambiar las coordenadas iniciales)
+        const map = L.map('map').setView([-18.476, -70.287], 4);
+
+        // Añadir capa de diseño del mapa (OpenStreetMap)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        let marker;
+
+        // Escuchar el evento click en el mapa
+        map.on('click', async function(e) {
+            const lat = e.latlng.lat;
+            const lon = e.latlng.lng;
+
+            // Mover o crear el marcador visual
+            if (marker) {
+                marker.setLatLng(e.latlng);
+            } else {
+                marker = L.marker(e.latlng).addTo(map);
+            }
+
+            document.getElementById('json-result').innerText = "Cargando datos...";
+
+            // Llamar a nuestro backend de FastAPI
+            try {
+                const response = await fetch(`/get-data?lat=${lat}&lon=${lon}`);
+                const data = await response.json();
+
+                // Mostrar el resultado JSON formateado en pantalla
+                document.getElementById('json-result').innerText = JSON.stringify(data, null, 4);
+            } catch (error) {
+                document.getElementById('json-result').innerText = "Error al obtener los datos de la ubicación.";
+            }
+        });
+    </script>
+</body>
+</html>

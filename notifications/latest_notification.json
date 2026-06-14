@@ -1,30 +1,30 @@
 {
   "meta": {
-    "dag_run": "2026-06-13T21:11:45.189358",
-    "city": "Lima",
-    "country": "PE",
-    "latitude": -12.0464,
-    "longitude": -77.0428
+    "dag_run": "2026-06-14T02:03:20.888292",
+    "city": "Washington",
+    "country": "US",
+    "latitude": 38.893883,
+    "longitude": -76.975708
   },
   "notification": {
-    "title": "Lima — Mayormente despejado, 23°C",
-    "body": "🌡 22.6°C (sensación 23°C) · La sensación térmica es similar a la temperatura real.\n💨 Viento 18 km/h del S · Humedad 72%\n⚠️ Calidad del aire: sin datos disponibles en la zona."
+    "title": "Washington — Nublado, 26°C",
+    "body": "🌡 25.5°C (sensación 26°C) · La sensación térmica es similar a la temperatura real.\n💨 Viento 9 km/h del SE · Humedad 52%\n⚠️ Calidad del aire: sin datos disponibles en la zona."
   },
   "weather": {
     "source": "open-meteo",
-    "city": "Lima",
-    "fetched_at": "2026-06-13T21:11:43.009967",
-    "temperature_c": 22.6,
-    "feels_like_c": 22.6,
+    "city": "Washington",
+    "fetched_at": "2026-06-14T02:03:18.851176",
+    "temperature_c": 25.5,
+    "feels_like_c": 25.8,
     "feels_note": "La sensación térmica es similar a la temperatura real.",
-    "humidity_pct": 72,
-    "wind_kmh": 17.6,
-    "wind_direction": "S",
+    "humidity_pct": 52,
+    "wind_kmh": 8.9,
+    "wind_direction": "SE",
     "precipitation_mm": 0.0,
-    "cloudcover_pct": 34,
-    "pressure_hpa": 996.0,
-    "condition_code": 1,
-    "condition": "Mayormente despejado"
+    "cloudcover_pct": 100,
+    "pressure_hpa": 1012.5,
+    "condition_code": 3,
+    "condition": "Nublado"
   },
   "air_quality": {
     "source": "openaq",

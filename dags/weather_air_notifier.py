@@ -25,13 +25,15 @@ from airflow.decorators import dag, task
 logger = logging.getLogger(__name__)
 
 # ── Configuración de ciudad ──────────────────────────────────────────────────
-CITY_CONFIG = {
-    "name": "Lima",
-    "country": "PE",
-    "latitude": -12.0464,
-    "longitude": -77.0428,
-    "timezone": "America/Lima",
-}
+
+dag_directory = os.path.dirname(os.path.realpath(__file__))
+
+# 2. Une esa ruta con el nombre de tu archivo
+json_path = os.path.join(dag_directory, 'city.json')
+datos = {}
+with open(json_path, 'r', encoding='utf-8') as archivo:
+    datos = json.load(archivo)
+CITY_CONFIG = datos
 
 # Directorio donde se escriben los archivos de notificación
 NOTIFICATIONS_DIR = Path("/opt/airflow/notifications")
@@ -155,12 +157,12 @@ def weather_air_notifier():
         url = "https://api.openaq.org/v3/locations"
         params = {
             "coordinates": f"{CITY_CONFIG['latitude']},{CITY_CONFIG['longitude']}",
-            "radius": 50000,   # 50 km alrededor de Puno
+            "radius": 100000,   # 50 km alrededor de Puno
             "limit": 5,
             "order_by": "lastUpdated",
             "sort_order": "desc",
         }
-
+        print(params)
         logger.info("Consultando OpenAQ para %s...", CITY_CONFIG["name"])
 
         try:

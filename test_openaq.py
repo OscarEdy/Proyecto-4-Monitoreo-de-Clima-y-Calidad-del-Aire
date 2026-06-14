@@ -79,9 +79,9 @@ def fetch(lat: float, lon: float) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description="Test OpenAQ API")
-    parser.add_argument("--city", default="Lima")
-    parser.add_argument("--lat", type=float, default=-12.0464)
-    parser.add_argument("--lon", type=float, default=-77.0428)
+    parser.add_argument("--city", default="Arica")
+    parser.add_argument("--lat", type=float, default=-18.47683929771)
+    parser.add_argument("--lon", type=float, default=-70.287911433372)
     parser.add_argument("--json", action="store_true")
 
     args = parser.parse_args()
